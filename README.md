@@ -1,31 +1,30 @@
 # Programming 3 – Lab 2  
-String Manipulation and Object-Oriented Programming in C#
+Media Catalog Console Application in C#
 
 ## Overview
 
 This project corresponds to Laboratory 2 of the Programming 3 course at Jala University.  
-The objective of this laboratory is to reinforce Object-Oriented Programming (OOP) concepts in C# through the implementation of classes that encapsulate and manipulate string data.
+The main objective of this laboratory is to apply Object-Oriented Programming (OOP) principles in C# through the development of a console application that manages a catalog of favorite movies and TV series.
 
-The solution demonstrates the use of properties, fields, methods, constructors, destructors, access modifiers, and string manipulation techniques following C# coding conventions.
+The application allows the user to interact with the system using a cyclic menu that implements basic CRUD operations: Add, Show, Edit, and Remove catalog items.
 
-Repository URL:  
-https://gitlab.com/jala-university1/cohort-5/ES.CSPR-231.GA.T1.26.M1/SD/labs/lab2/botina.alejandro
+Repository URL:   
+https://gitlab.com/jala-university1/cohort-5/ES.CSPR-231.GA.T1.26.M1/SD/labs/lab2/botina.alejandro.git
 
 ---
 
 ## Technologies Used
 
-- .NET SDK 9.0
-- C#
-- GitLab
-- Rider IDE
+- .NET SDK 9.0  
+- C#  
+- GitLab  
+- Rider IDE  
 
 ---
 
 ## Project Structure
 
 ```
-
 Programming3.Lab2/
 │
 ├── Programming3.Lab2.sln
@@ -34,52 +33,53 @@ Programming3.Lab2/
 ├── LICENSE
 │
 └── src/
-└── Programming3.Lab2.App/
-├── Program.cs
-├── Models/
-│   └── ManagedString.cs
-└── Services/
-└── StringProcessor.cs
-
+    └── Programming3.Lab2.App/
+    ├── Program.cs
+    └── Models/
+        ├── MediaItem.cs
+        ├── Movie.cs
+        └── Series.cs
 ```
 
 ---
 
-## Description of the Implementation
+## Application Description
 
-### ManagedString Class
+The system is a console-based application that allows the user to manage a media catalog.  
+The following operations are available through an interactive menu:
 
-The `ManagedString` class represents a string entity and encapsulates its value.  
-It includes:
+- **Add:** Register a new movie or series in the catalog.
+- **Show:** Display all registered items.
+- **Edit:** Modify the title of an existing catalog item.
+- **Remove:** Delete a specific item from the catalog.
+- **Exit:** Terminate the application.
 
-- A private field to store the string value
-- A public property to control access
-- A constructor to initialize the object
-- A destructor included for academic purposes
-- Basic string-related methods such as length calculation and conversion to uppercase
-
-This class demonstrates proper encapsulation and controlled access to data.
+All operations are performed during runtime using in-memory data structures.
 
 ---
 
-### StringProcessor Class
+## Object-Oriented Design
 
-The `StringProcessor` class uses an instance of `ManagedString` to perform additional string operations.  
-It provides methods to:
+### MediaItem (Base Class)
 
-- Split a string into a character array and join it back into a string
-- Extract substrings from a given string
-- Compare strings using case-insensitive comparison
-- Search for substrings within a string
+The `MediaItem` class represents a generic catalog item and serves as the base class for all media types.  
+It defines common attributes such as title and release year, and declares an abstract method to display item information.
 
-This class demonstrates separation of responsibilities and reuse of existing classes.
+This class demonstrates **abstraction** and **encapsulation** by exposing only the necessary behavior to derived classes.
 
 ---
 
-### Program Execution
+### Movie Class
 
-The `Program.cs` file acts as the entry point of the application.  
-It interacts with the user through the console, instantiates the classes, and demonstrates all required functionalities using user-provided input.
+The `Movie` class inherits from `MediaItem` and represents a movie entity.  
+It extends the base class by adding a specific attribute for movie duration and overrides the method responsible for displaying information.
+
+---
+
+### Series Class
+
+The `Series` class also inherits from `MediaItem` and represents a television series.  
+It introduces an attribute for the number of seasons and provides its own implementation of the display method.
 
 ---
 
@@ -87,25 +87,26 @@ It interacts with the user through the console, instantiates the classes, and de
 
 ### Encapsulation
 
-Encapsulation is applied by defining private fields within the `ManagedString` class and exposing controlled access through public properties and methods. This prevents direct modification of internal data.
+Encapsulation is achieved by controlling access to class attributes through access modifiers and public methods.  
+This prevents direct manipulation of internal state and ensures data integrity.
 
 ### Abstraction
 
-Abstraction is achieved by providing only relevant operations through public methods while hiding internal implementation details from the user of the class.
+Abstraction is implemented through the use of an abstract base class (`MediaItem`), which defines common behavior while allowing derived classes to provide specific implementations.
 
 ### Inheritance
 
-While inheritance is not directly implemented in this laboratory, the design allows for future extension where `ManagedString` could be inherited by specialized string classes.
+Inheritance is demonstrated by the `Movie` and `Series` classes extending the `MediaItem` base class, promoting code reuse and logical hierarchy.
 
 ### Polymorphism
 
-Polymorphism is conceptually supported through method design and could be applied by overriding string-related behaviors in derived classes if inheritance were introduced.
+Polymorphism is applied by overriding the `DisplayInfo` method in each derived class, allowing different behaviors to be executed through a common base type reference.
 
 ---
 
-## How to Run the Project
+## How to Run the Application
 
-From the root directory of the repository, execute:
+From the root directory of the repository, execute the following command:
 
 ```
 
@@ -113,7 +114,7 @@ dotnet run --project src/Programming3.Lab2.App
 
 ```
 
-Ensure that the .NET 9.0 SDK is installed and selected using the provided `global.json` file.
+Make sure the .NET 9.0 SDK is installed and selected using the provided `global.json` file.
 
 ---
 
