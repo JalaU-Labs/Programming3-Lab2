@@ -1,38 +1,117 @@
 ﻿using Programming3.Lab2.App.Models;
-using Programming3.Lab2.App.Services;
 
-Console.WriteLine("Programming 3 - Lab 2");
-Console.WriteLine("String Management Demo");
-Console.WriteLine();
+List<MediaItem> catalog = new();
 
-Console.Write("Enter a text: ");
-string input = Console.ReadLine() ?? string.Empty;
+bool running = true;
 
-ManagedString managedString = new ManagedString(input);
-StringProcessor processor = new StringProcessor(managedString);
+while (running)
+{
+    Console.WriteLine("Media Catalog");
+    Console.WriteLine("1. Add");
+    Console.WriteLine("2. Show");
+    Console.WriteLine("3. Edit");
+    Console.WriteLine("4. Remove");
+    Console.WriteLine("5. Exit");
+    Console.Write("Select an option: ");
 
-Console.WriteLine();
-Console.WriteLine($"Length: {managedString.GetLength()}");
-Console.WriteLine($"Uppercase: {managedString.ToUpperCase()}");
-Console.WriteLine($"Split and Join: {processor.SplitAndJoin()}");
+    string option = Console.ReadLine() ?? string.Empty;
 
-Console.WriteLine();
-Console.Write("Enter start index for substring: ");
-int startIndex = int.Parse(Console.ReadLine() ?? "0");
+    switch (option)
+    {
+        case "1":
+            AddItem(catalog);
+            break;
 
-Console.Write("Enter length for substring: ");
-int length = int.Parse(Console.ReadLine() ?? "0");
+        case "2":
+            ShowItems(catalog);
+            break;
 
-Console.WriteLine($"Substring: {processor.GetSubstring(startIndex, length)}");
+        case "3":
+            EditItem(catalog);
+            break;
 
-Console.WriteLine();
-Console.Write("Enter text to compare: ");
-string compareText = Console.ReadLine() ?? string.Empty;
+        case "4":
+            RemoveItem(catalog);
+            break;
 
-Console.WriteLine($"Ignore case comparison result: {processor.CompareIgnoreCase(compareText)}");
+        case "5":
+            running = false;
+            break;
 
-Console.WriteLine();
-Console.Write("Enter substring to search: ");
-string searchText = Console.ReadLine() ?? string.Empty;
+        default:
+            Console.WriteLine("Invalid option.");
+            break;
+    }
+}
 
-Console.WriteLine($"Contains substring: {processor.ContainsSubstring(searchText)}");
+static void AddItem(List<MediaItem> catalog)
+{
+    Console.Write("Enter title: ");
+    string title = Console.ReadLine() ?? string.Empty;
+
+    Console.Write("Enter release year: ");
+    int year = int.Parse(Console.ReadLine() ?? "0");
+
+    Console.Write("Is it a Movie or Series? (M/S): ");
+    string type = Console.ReadLine() ?? string.Empty;
+
+    if (type.Equals("M", StringComparison.OrdinalIgnoreCase))
+    {
+        Console.Write("Enter duration in minutes: ");
+        int duration = int.Parse(Console.ReadLine() ?? "0");
+        catalog.Add(new Movie(title, year, duration));
+    }
+    else if (type.Equals("S", StringComparison.OrdinalIgnoreCase))
+    {
+        Console.Write("Enter number of seasons: ");
+        int seasons = int.Parse(Console.ReadLine() ?? "0");
+        catalog.Add(new Series(title, year, seasons));
+    }
+}
+
+static void ShowItems(List<MediaItem> catalog)
+{
+    if (!catalog.Any())
+    {
+        Console.WriteLine("Catalog is empty.");
+        return;
+    }
+
+    foreach (MediaItem item in catalog)
+    {
+        item.DisplayInfo();
+    }
+}
+
+static void EditItem(List<MediaItem> catalog)
+{
+    Console.Write("Enter title to edit: ");
+    string search = Console.ReadLine() ?? string.Empty;
+
+    MediaItem? item = catalog.FirstOrDefault(
+        i => i.Title.Equals(search, StringComparison.OrdinalIgnoreCase));
+
+    if (item == null)
+    {
+        Console.WriteLine("Item not found.");
+        return;
+    }
+
+    Console.Write("Enter new title: ");
+    item.UpdateTitle(Console.ReadLine() ?? item.Title);
+}
+
+static void RemoveItem(List<MediaItem> catalog)
+{
+    Console.Write("Enter title to remove: ");
+    string search = Console.ReadLine() ?? string.Empty;
+
+    MediaItem? item = catalog.FirstOrDefault(
+        i => i.Title.Equals(search, StringComparison.OrdinalIgnoreCase));
+
+    if (item != null)
+    {
+        catalog.Remove(item);
+        Console.WriteLine("Item removed.");
+    }
+}
